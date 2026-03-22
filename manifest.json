@@ -1,0 +1,22 @@
+{
+  "name": "차계부",
+  "short_name": "차계부",
+  "description": "GPS 기반 차량 운행 기록 앱",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2d2d2d",
+  "theme_color": "#2d2d2d",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

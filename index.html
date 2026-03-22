@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=340, height=device-height, user-scalable=no" />
+  <meta name="theme-color" content="#2d2d2d" />
+  <title>차계부</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <div class="header-row vehicle-row">
+        <input type="text" id="vehicleNumber" placeholder="차량번호" maxlength="20" />
+        <button type="button" id="btnRegister">등록</button>
+        <button type="button" id="btnOpen">열기</button>
+      </div>
+      <div class="header-row cumulative-row">
+        <span class="label" id="annualLabel">2025</span>
+        <span id="annualDistance" class="header-value">0 km</span>
+      </div>
+      <div class="header-row cumulative-row" id="monthlyRow" title="클릭: 월별 누계 보기">
+        <span class="label" id="monthlyLabel">02</span>
+        <span id="monthlyDistance" class="header-value">0 km</span>
+      </div>
+      <div class="header-row cumulative-row">
+        <span class="label" id="dailyLabel">01</span>
+        <span id="dailyDistance" class="header-value">0.0 km</span>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="realtime-row">
+        <span id="gpsStatus" class="gps-status">GPS</span>
+        <span id="speedDisplay">0 km/h</span>
+        <span id="distanceDisplay">0.0 km</span>
+      </div>
+      <div class="trip-list-wrap">
+        <table class="trip-table">
+          <thead>
+            <tr>
+              <th>일자</th>
+              <th>시작</th>
+              <th>종료</th>
+              <th>운행시간</th>
+              <th>거리</th>
+            </tr>
+          </thead>
+          <tbody id="tripTableBody"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <div class="action-bar">
+      <button type="button" id="btnGps">GPS 시작</button>
+      <button type="button" id="btnSave">저장</button>
+    </div>
+
+    <footer class="footer">designed by D.I.Kim</footer>
+  </div>
+
+  <!-- 저장 완료 오버레이 -->
+  <div id="savedOverlay" class="saved-overlay hidden">
+    <div class="saved-box">
+      <div class="saved-icon">✓</div>
+      <div class="saved-msg">저장되었습니다</div>
+      <div class="saved-sub">홈 버튼을 눌러 종료하세요</div>
+    </div>
+  </div>
+
+  <!-- 월별 누계 모달 -->
+  <div id="monthlyDetailModal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="monthlyDetailTitle">2026년 월별 누계</h3>
+      <ul id="monthlyDetailList"></ul>
+      <button type="button" id="btnCloseMonthlyModal">닫기</button>
+    </div>
+  </div>
+
+  <!-- 열기: 차량 목록 모달 -->
+  <div id="vehicleListModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>저장된 차량 선택</h3>
+      <ul id="vehicleList"></ul>
+      <button type="button" id="btnCloseModal">닫기</button>
+    </div>
+  </div>
+
+  <script src="db.js"></script>
+  <script src="gps.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
